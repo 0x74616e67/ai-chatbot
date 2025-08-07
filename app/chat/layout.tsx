@@ -25,7 +25,7 @@ export default async function Layout({
       <DataStreamProvider>
         <SidebarProvider defaultOpen={!isCollapsed}>
           <AppSidebar user={session?.user} />
-          <SidebarInset>{children}</SidebarInset>
+          <SidebarInset className="pt-16 bg-slate-900">{children}</SidebarInset>
         </SidebarProvider>
       </DataStreamProvider>
     </>
