@@ -107,7 +107,8 @@ export function Chat({
       });
 
       setHasAppendedQuery(true);
-      window.history.replaceState({}, '', `/chat/${id}`);
+      // window.history.replaceState({}, '', `/chat/${id}`);
+      window.history.replaceState({}, '', `/insights/${id}`);
     }
   }, [query, sendMessage, hasAppendedQuery, id]);
 

@@ -48,6 +48,8 @@ export const config = {
     '/api/:path*',
     '/login',
     '/register',
+    '/insights',
+    '/insights/:path*',
 
     /*
      * Match all request paths except for the ones starting with:

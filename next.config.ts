@@ -11,6 +11,18 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  rewrites: async () => {
+    return [
+      {
+        source: '/insights',
+        destination: '/chat',
+      },
+      {
+        source: '/insights/:path*',
+        destination: '/chat/:path*',
+      },
+    ];
+  },
 };
 
 export default nextConfig;

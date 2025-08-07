@@ -109,7 +109,8 @@ function PureMultimodalInput({
   const [uploadQueue, setUploadQueue] = useState<Array<string>>([]);
 
   const submitForm = useCallback(() => {
-    window.history.replaceState({}, '', `/chat/${chatId}`);
+    // window.history.replaceState({}, '', `/chat/${chatId}`);
+    window.history.replaceState({}, '', `/insights/${chatId}`);
 
     sendMessage({
       role: 'user',

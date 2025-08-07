@@ -58,7 +58,8 @@ function PureSuggestedActions({
           <Button
             variant="ghost"
             onClick={async () => {
-              window.history.replaceState({}, '', `/chat/${chatId}`);
+              // window.history.replaceState({}, '', `/chat/${chatId}`);
+              window.history.replaceState({}, '', `/insights/${chatId}`);
 
               sendMessage({
                 role: 'user',
