@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
 import { Bitcoin, Menu, UserCircle2, X } from 'lucide-react';
+import { usePathname } from 'next/navigation';
 
 const navLinks = [
   { name: '核心功能', href: '/#features' },
@@ -15,6 +16,7 @@ export function Header() {
   const { data: session, status } = useSession();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -49,9 +51,11 @@ export function Header() {
     <>
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-blue-900/80 backdrop-blur-sm shadow-md'
-            : 'bg-transparent'
+          pathname === '/'
+            ? isScrolled
+              ? 'bg-blue-900/80 backdrop-blur-sm shadow-md'
+              : 'bg-transparent'
+            : 'bg-blue-900/80 backdrop-blur-sm shadow-md'
         }`}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
